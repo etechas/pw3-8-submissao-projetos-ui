@@ -1,0 +1,32 @@
+<div class="form-container">
+    <h2>{{idEdicao ? 'Editar' : 'Cadastrar'}} Projeto</h2>
+
+    <form [formGroup]="form" (ngSubmit)="salvar()">
+        <div class="campo">
+            <label>Título do Projeto</label>
+            <input type="text" formControlName="titulo" placeholder="Ex:Energia Solar">
+            @if (form.get('titulo')?.invalid && form.get('titulo')?.touched) {
+                <span class="erro">O título é obrigatório e deve ter pelo menos 3 caracteres.</span>
+            }
+        </div>
+
+        <div class="campo">
+            <label>Área de Conhecimento</label>
+            <select formControlName="areaConhecimento">
+                <option value="">Selecione uma área</option>
+                <option value="Ciências Exatas">Ciências Exatas</option>
+                <option value="Ciências Biológicas">Ciências Biológicas</option>
+                <option value="Ciências Humanas">Ciências Humanas</option>
+                <option value="Engenharia e Robótica">Engenharia e Robótica</option>
+            </select>
+            @if (form.get('areaConhecimento')?.invalid && form.get('areaConhecimento')?.touched) {
+                <span class="erro">A área de conhecimento é obrigatória.</span>
+            }
+        </div>
+
+        <div class="botoes">
+            <button type="button" routerLink="/" class="btn-cancelar">Cancelar / Voltar</button>
+            <button type="submit" class="btn-salvar">Salvar Registro</button>
+        </div>
+    </form>
+</div>
